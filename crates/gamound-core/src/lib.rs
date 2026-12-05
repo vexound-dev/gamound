@@ -5,7 +5,7 @@
 /// assert_eq!(gamound_core::schema_version(), 1);
 /// ```
 pub fn schema_version() -> u32 {
-    1
+    2
 }
 
 #[cfg(test)]
