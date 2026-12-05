@@ -1,0 +1,26 @@
+name: gate
+
+on:
+    pull_request:
+    push:
+        branches: [main]
+    
+permissions:
+    contents: read
+
+concurrency:
+    group: gate-${{github.ref}}
+    cancel-in-progress: true
+
+jobs:
+    gate:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: dtolnay/rust-toolchain@stable
+              with:
+                components: clippy, rustfmt
+            - run: cargo fmt --check
+            - run: cargo clippy --workspace -- -D warnings
+            - run: cargo test --workspace
+            - uses: EmbarkStudios/cargo-deny-action@v2
