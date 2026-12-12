@@ -4,6 +4,10 @@ members = ["crates/*"]
 
 [workspace.dependencies]
 serde = { version = "1", features = ["derive"] }
+toml = "1.2"
+thiserror = "2"
+directories = "6"
+tempfile = "3"
 
 [workspace.package]
 version = "0.1.0"
