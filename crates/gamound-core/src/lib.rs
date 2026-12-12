@@ -1,3 +1,9 @@
+pub mod errors;
+pub use errors::{Error, Result};
+
+pub mod file_ops;
+pub mod models;
+
 // crates/gamound-core/src/lib.rs
 /// Returns the schema version this build writes.
 ///
